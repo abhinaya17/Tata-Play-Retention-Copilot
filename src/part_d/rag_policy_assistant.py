@@ -52,7 +52,12 @@ def retrieve(query:str,k:int=3,collection=None)->list[dict]:
 def _grounded_call(question:str,matches:list[dict])->str:
     from llm_client import call_llm
     context='\n\n'.join(f"[{m['source']}]\n{m['text']}" for m in matches)
-    system=('POLICY ASSISTANT\nAnswer using only the context below. If the context does not contain the answer, say you do not have enough information.')
+    system = (
+    "POLICY ASSISTANT\n"
+    "Answer using only the context below. "
+    "If the context does not contain the answer, "
+    "say you do not have enough information."
+)
     user=f'CONTEXT:\n{context}\nQUESTION:\n{question}'
     return call_llm([{'role':'system','content':system},{'role':'user','content':user}],max_tokens=300)
 
