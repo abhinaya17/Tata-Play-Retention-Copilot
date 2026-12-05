@@ -1,0 +1,18 @@
+{
+  "logistic": {
+    "best_params": {
+      "model__C": 100
+    },
+    "best_cv_f1": 0.5073073164050608,
+    "cv_std": 0.03516537029933597
+  },
+  "random_forest": {
+    "best_params": {
+      "model__max_depth": 8,
+      "model__max_features": 5,
+      "model__n_estimators": 100
+    },
+    "best_cv_f1": 0.43854471624586566,
+    "cv_std": 0.06136482318502486
+  }
+}
